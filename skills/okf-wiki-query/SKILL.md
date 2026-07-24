@@ -1,0 +1,27 @@
+---
+name: okf-wiki-query
+description: Answer questions from a governed OKF Wiki with traceable citations. Use when the user asks what the wiki knows, requests a comparison or synthesis, or wants to explore relationships in the knowledge graph.
+---
+
+# Query the wiki
+
+## Retrieval
+
+1. Read `wiki/index.md` first and identify relevant concepts.
+2. Read the smallest useful connected set of pages, following standard Markdown
+   links and `# Relations` as needed.
+3. Consult source concepts, then immutable `sources/`, only when the wiki does
+   not answer the question sufficiently.
+
+## Answering
+
+- Cite each material factual assertion with a Markdown link to its wiki concept.
+- Distinguish sourced facts, interpretation, unresolved contradiction and your
+  own inference.
+- Respect sensitivity: do not surface confidential material outside the scope
+  authorized by the user.
+- Do not write a query result to `wiki/` automatically. Offer a synthesis page
+  only when it is durable and the user explicitly asks to save it.
+
+If saving is approved, create a `Synthesis` profile using an existing permitted
+type, update the index and append the query operation to the log.

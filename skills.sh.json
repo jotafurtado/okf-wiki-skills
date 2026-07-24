@@ -1,0 +1,23 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Knowledge capture and ingestion",
+      "description": "Skills for capturing source material and compiling it into an OKF Wiki.",
+      "skills": [
+        "okf-wiki-capture",
+        "okf-wiki-ingest"
+      ]
+    },
+    {
+      "title": "Knowledge governance and use",
+      "description": "Skills for governing, querying, and validating an OKF Wiki.",
+      "skills": [
+        "okf-wiki-governance",
+        "okf-wiki-query",
+        "okf-wiki-lint"
+      ]
+    }
+  ]
+}

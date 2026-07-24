@@ -1,0 +1,4 @@
+interface:
+  display_name: "OKF Wiki Ingest"
+  short_description: "Compile sources into an OKF wiki."
+  default_prompt: "Ingest this source into my OKF Wiki."

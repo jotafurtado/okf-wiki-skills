@@ -1,0 +1,4 @@
+interface:
+  display_name: "OKF Wiki Governance"
+  short_description: "Maintain taxonomy and wiki governance."
+  default_prompt: "Review the governance of my OKF Wiki."

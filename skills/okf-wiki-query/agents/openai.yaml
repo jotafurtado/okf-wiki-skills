@@ -1,0 +1,4 @@
+interface:
+  display_name: "OKF Wiki Query"
+  short_description: "Answer from the governed knowledge wiki."
+  default_prompt: "Answer this question from my OKF Wiki."

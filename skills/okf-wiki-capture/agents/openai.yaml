@@ -1,0 +1,4 @@
+interface:
+  display_name: "OKF Wiki Capture"
+  short_description: "Capture immutable knowledge sources."
+  default_prompt: "Capture this source for my OKF Wiki."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "OKF Wiki Lint"
+  short_description: "Audit integrity and knowledge health."
+  default_prompt: "Lint my OKF Wiki."
