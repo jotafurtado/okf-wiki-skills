@@ -5,7 +5,7 @@
 type: Concept
 title: Example title
 description: One sentence describing the concept.
-profile: optional-profile
+# Omit `profile` when no profile applies.
 tags: [example]
 sources:
   - ../sources/example.md

@@ -38,14 +38,14 @@ def frontmatter(path: Path) -> tuple[dict[str, object], bool]:
     return values, True
 
 
-def local_targets(path: Path, vault_root: Path) -> list[Path]:
+def local_targets(path: Path, bundle_root: Path) -> list[Path]:
     body = path.read_text(encoding="utf-8")
     targets: list[Path] = []
     for target in re.findall(r"(?<!!)\[[^\]]+\]\(([^)]+)\)", body):
         target = target.split("#", 1)[0].strip()
         if not target or re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", target):
             continue
-        targets.append((vault_root / target.lstrip("/") if target.startswith("/") else path.parent / target).resolve())
+        targets.append((bundle_root / target.lstrip("/") if target.startswith("/") else path.parent / target).resolve())
     return targets
 
 
@@ -84,7 +84,7 @@ def main() -> int:
         profile = data.get("profile")
         if isinstance(profile, str) and profile and not (wiki / "governance" / "profiles" / f"{profile}.md").exists():
             errors.append(f"{display}: profile '{profile}' does not exist")
-        for target in local_targets(path, wiki.parent):
+        for target in local_targets(path, wiki):
             if not target.exists():
                 errors.append(f"{display}: broken local link to {target}")
         if type_name not in {"Governance", "Source"} and "# Citations" not in path.read_text(encoding="utf-8"):

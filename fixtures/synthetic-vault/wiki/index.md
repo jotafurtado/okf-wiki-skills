@@ -11,3 +11,7 @@ okf_version: "0.1"
 ## Concepts
 
 - [Traceability](concepts/traceability.md) — Ability to trace a claim back to a source.
+
+## Synthesis
+
+- [Traceability comparison](synthesis/traceability-comparison.md) — Synthetic durable conclusion.

@@ -23,5 +23,8 @@ description: Answer questions from a governed OKF Wiki with traceable citations.
 - Do not write a query result to `wiki/` automatically. Offer a synthesis page
   only when it is durable and the user explicitly asks to save it.
 
-If saving is approved, create a `Synthesis` profile using an existing permitted
-type, update the index and append the query operation to the log.
+If saving is approved, create the page under `wiki/synthesis/` with
+`type: Concept` and `profile: synthesis`. Read
+`wiki/governance/profiles/synthesis.md` first. If it is absent, create it
+through the governance workflow before creating the page; then update the index
+and append the query operation to the log.

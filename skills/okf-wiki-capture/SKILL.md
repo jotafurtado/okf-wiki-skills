@@ -13,15 +13,21 @@ create or update wiki concepts.
 1. Classify the input as `original`, `capture`, `transcript`, or
    `knowledge-note`.
 2. Preserve the original when one exists. Store it in `sources/originals/`.
-3. Use MarkItDown only when conversion to Markdown adds value. Place the
-   generated file in `sources/captures/`; do not replace the original.
-4. For a web source, preserve the Markdown snapshot, canonical URL and capture
+3. Use MarkItDown only when conversion to Markdown adds value. Run
+   `markitdown <input> -o <output.md>`, place the result in `sources/captures/`,
+   and do not replace the original.
+4. Record the converter version, exact command and output path in the source
+   manifest. Compare the result with the original for page or section coverage,
+   tables, images and attachments. For scanned material, enable OCR when
+   available and flag any uncertain extraction; never claim completeness without
+   this review.
+5. For a web source, preserve the Markdown snapshot, canonical URL and capture
    date. A live URL alone is insufficient.
-5. For an AI-assisted conclusion, store context, references, open questions,
+6. For an AI-assisted conclusion, store context, references, open questions,
    confidence and `origin: ai-assisted`. Do not present it as primary evidence.
-6. Record source metadata in a sibling manifest or Markdown frontmatter:
+7. Record source metadata in a sibling manifest or Markdown frontmatter:
    `origin`, `source_kind`, `sensitivity`, `created`, and source URL or path.
-7. Once captured, do not modify the source. Add an erratum or revised conversion
+8. Once captured, do not modify the source. Add an erratum or revised conversion
    as a new linked source instead.
 
 ## Boundaries

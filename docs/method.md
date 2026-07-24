@@ -34,6 +34,8 @@ MarkItDown ou uma conclusão revisada de uma sessão com IA.
 Uma conclusão de sessão é uma fonte `ai-assisted`, não uma fonte primária. Ela
 deve conter contexto, referências, questões abertas e nível de confiança. A
 transcrição integral da conversa é opcional e não é preservada por padrão.
+Conversões com MarkItDown registram ferramenta, versão e comando e passam por
+uma verificação de cobertura antes de serem consideradas completas.
 
 ### Ingestão
 
