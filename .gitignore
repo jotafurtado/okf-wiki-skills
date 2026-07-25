@@ -10,6 +10,9 @@
 *.swo
 *~
 
+# Graphify outputs are generated locally and rebuilt from source.
+graphify-out/
+
 # Python tooling and test artifacts
 __pycache__/
 *.py[cod]

@@ -1,0 +1,15 @@
+# Version-control and Graphify artifacts
+.git/
+graphify-out/
+
+# Dependencies and generated build output
+node_modules/
+vendor/
+dist/
+build/
+coverage/
+
+# Language and operating-system caches
+__pycache__/
+*.py[cod]
+.DS_Store
