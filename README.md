@@ -23,6 +23,18 @@ immutable     OKF       deliverables
 - `outputs/` holds reports, emails, and other directed material. Outputs never
   become durable knowledge without explicit user approval.
 
+![OKF Wiki Skills workflow](assets/okf-wiki-flow.png)
+
+The flow starts by capturing immutable sources, turns that material into
+governed concepts in the OKF Wiki, and produces answers or directed
+deliverables on demand. An approved synthesis returns directly to the wiki,
+preserving traceability from source to durable conclusion.
+
+Outputs do not become sources merely by being produced. When an output contains
+new evidence or an approved decision worth preserving, capture its original as
+a new source and then ingest it. A synthesis based only on existing sources is
+saved as a governed wiki page instead.
+
 Existing vault governance controls the taxonomy, profiles, sensitivity policy,
 and relationship vocabulary. Framework invariants—immutable sources, required
 types, traceability, valid links, and explicit contradiction handling—cannot be
@@ -37,6 +49,21 @@ weakened locally.
 - `okf-wiki-lint` audits OKF conformance, governance, links, provenance, and
   knowledge health.
 - `okf-wiki-governance` manages local taxonomy and profiles.
+
+## Installation
+
+Install every skill in this repository with the
+[`skills` CLI](https://github.com/vercel-labs/skills):
+
+```bash
+npx skills add jotafurtado/okf-wiki-skills
+```
+
+To install only one skill, append its name to the repository source:
+
+```bash
+npx skills add jotafurtado/okf-wiki-skills@okf-wiki-capture
+```
 
 ## Design principles
 
