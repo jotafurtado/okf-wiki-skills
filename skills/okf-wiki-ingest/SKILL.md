@@ -22,6 +22,8 @@ relevant files under `wiki/governance/` before writing.
    Follow the extension rule when neither fits; record every taxonomy revision.
 7. Use relative standard Markdown links. State meaningful edges in `# Relations`
    using the local relationship vocabulary.
+   Read `wiki/governance/policy.md` for `default_sensitivity` and
+   `sensitivity_levels` before assigning sensitivity.
 8. Preserve `# Human Notes` verbatim in any page updated by the agent.
 9. Add citations for facts, numbers, rules and interpretations. Do not silently
    resolve contradictions; record both positions and their sources.

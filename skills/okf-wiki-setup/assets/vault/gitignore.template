@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+*.tmp
+.trash/
+.obsidian/workspace*
+.okf-setup-staging/

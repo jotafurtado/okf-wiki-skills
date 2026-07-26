@@ -1,0 +1,20 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.9', '3.11']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: ${{ matrix.python-version }} }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: python -m pip install pytest
+      - run: python -m pytest -q
+      - run: cmp -s skills/okf-wiki-lint/scripts/validate_governance.py skills/okf-wiki-setup/scripts/validate_governance.py
+      - run: RUN_SKILLS_INSTALL_TEST=1 python -m pytest tests/test_published_install.py -q

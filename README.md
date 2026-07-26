@@ -49,6 +49,7 @@ weakened locally.
 - `okf-wiki-lint` audits OKF conformance, governance, links, provenance, and
   knowledge health.
 - `okf-wiki-governance` manages local taxonomy and profiles.
+- `okf-wiki-setup` bootstraps, adopts, and safely updates a governed vault.
 
 ## Installation
 
@@ -63,6 +64,12 @@ To install only one skill, append its name to the repository source:
 
 ```bash
 npx skills add jotafurtado/okf-wiki-skills@okf-wiki-capture
+```
+
+To install only the vault bootstrapper:
+
+```bash
+npx skills add jotafurtado/okf-wiki-skills@okf-wiki-setup
 ```
 
 ## Design principles
@@ -83,8 +90,7 @@ npx skills add jotafurtado/okf-wiki-skills@okf-wiki-capture
 ```text
 docs/        Method and architecture decisions
 fixtures/    Synthetic vault fixtures
-skills/      Agent Skills packages
-templates/   Codex and Claude Code vault configuration templates
+skills/      Agent Skills packages, including distributed assets and scripts
 ```
 
 Read [the method](docs/method.md) and the [architecture decisions](docs/decisions/)

@@ -12,7 +12,7 @@ integrity or validation.
 ## Read before changing
 
 Read `wiki/governance/taxonomy.md`, the relevant profiles, `link-policy.md`,
-the index and log. Explain the proposed change before writing it.
+`policy.md`, the index and log. Explain the proposed change before writing it.
 
 ## Classification rule
 

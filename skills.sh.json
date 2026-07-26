@@ -16,7 +16,8 @@
       "skills": [
         "okf-wiki-governance",
         "okf-wiki-query",
-        "okf-wiki-lint"
+        "okf-wiki-lint",
+        "okf-wiki-setup"
       ]
     }
   ]

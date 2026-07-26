@@ -32,7 +32,8 @@ create or update wiki concepts.
 
 ## Boundaries
 
-- Respect the vault's sensitivity and provider policy before processing content.
+- Read `wiki/governance/policy.md` before processing content; honor its
+  `default_sensitivity`, `sensitivity_levels`, and `authorized_providers`.
 - Do not ingest automatically. Tell the user what was captured and wait for an
   explicit ingest request.
 - Do not preserve full AI chat transcripts unless the user explicitly requests
