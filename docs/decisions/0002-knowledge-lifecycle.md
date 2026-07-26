@@ -1,14 +1,14 @@
-# 0002 — Conhecimento compilado a partir de fontes imutáveis
+# 0002 — Compile knowledge from immutable sources
 
-## Decisão
+## Decision
 
-Usar `sources/`, `wiki/` e `outputs/`. A wiki é gerenciada pelo agente e fontes
-são imutáveis após a captura.
+Use `sources/`, `wiki/`, and `outputs/`. The agent manages the wiki, and sources
+are immutable after capture.
 
-## Consequências
+## Consequences
 
-- Correções entram como nova fonte, errata ou conversão revisada.
-- Uma página da wiki preserva somente a seção `# Human Notes`.
-- Conclusões de sessões de IA são fontes `ai-assisted` e não evidência primária.
-- E-mails e outros direcionamentos ficam em `outputs/` até o usuário decidir
-  preservar uma decisão ou conhecimento durável.
+- Corrections enter as a new source, erratum, or reviewed conversion.
+- A wiki page preserves only its `# Human Notes` section.
+- Conclusions from AI sessions are `ai-assisted` sources, not primary evidence.
+- Emails and other directed material remain in `outputs/` until the user decides
+  to preserve a decision or durable knowledge.

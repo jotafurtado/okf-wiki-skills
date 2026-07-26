@@ -1,14 +1,14 @@
-# 0003 — Taxonomia controlada e relações explícitas
+# 0003 — Controlled taxonomy and explicit relations
 
-## Decisão
+## Decision
 
-Usar uma taxonomia inicial pequena, profiles especializados e links Markdown
-padrão com relações explicitadas no corpo das páginas.
+Use a small initial taxonomy, specialized profiles, and standard Markdown links
+with relationships declared in page bodies.
 
-## Consequências
+## Consequences
 
-- A taxonomia é local ao vault e é versionada.
-- Profiles podem ser criados automaticamente; novos types precisam cumprir os
-  critérios do método e gerar uma revisão registrada.
-- O lint valida a regra mínima do OKF e as regras adicionais do framework.
-- Contradições são exibidas com proveniência, nunca ocultadas por sobrescrita.
+- The taxonomy is local to the vault and is versioned.
+- Profiles may be created automatically; new types must satisfy the method's
+  criteria and produce a recorded review.
+- Lint validates the minimum OKF rule and the framework's additional rules.
+- Contradictions are displayed with provenance and never hidden by overwriting.

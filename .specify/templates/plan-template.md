@@ -40,7 +40,48 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Derived from `.specify/memory/constitution.md` v1.1.0. Mark each gate PASS, FAIL,
+or N/A with a one-line justification.
+
+- [ ] **I. Immutable sources**: no skill writes to or rewrites `sources/`;
+      corrections land as new source, erratum, or revised conversion. Durable
+      knowledge is written only to `wiki/`, preserving `# Human Notes`.
+- [ ] **II. Controlled taxonomy**: every written concept has valid frontmatter
+      with a non-empty `type` from the local taxonomy; new profiles preferred
+      over new types; type additions bump `taxonomy_version` and append to
+      `wiki/log.md`.
+- [ ] **III. Provenance before synthesis**: claims cite source and locator;
+      `origin` is set (`human` / `ai-assisted`); conversions record tool,
+      version, command, and coverage check.
+- [ ] **IV. Explicit relations**: standard Markdown links only, no second link
+      syntax; relations declared in `# Relations` with the controlled vocabulary.
+- [ ] **V. No silent conflict resolution**: contradictions surfaced with
+      provenance; ingest confirms before writing; lint reports without fixing;
+      query does not persist by default.
+- [ ] **VI. Framework invariants over local governance**: local governance is
+      read before writing and may extend but never weaken Principles I–V.
+- [ ] **VII. Agent-neutral core**: behavior changes land on every
+      behavior-bearing surface in the same change set —
+      `skills/<name>/SKILL.md`, its `references/`, and
+      `skills/okf-wiki-setup/assets/vault/AGENTS.md` / `CLAUDE.md` when vault
+      instructions change. Every skill has structurally valid
+      `agents/openai.yaml` metadata. Vendored per-agent installs
+      (`.claude/skills/`, `.agents/skills/`, `.specify/`) are out of scope.
+- [ ] **Repository boundary**: no vault content, real sources, or credentials;
+      examples are synthetic; framework artifacts and commit messages are in
+      English; vault prose follows the vault's declared content language; Git
+      remains mandatory and commits remain human-approved.
+- [ ] **Automated quality gates**: tests pass; reference vaults match declared
+      findings; generated setup output validates; vendored logic is identical;
+      skill metadata is structurally valid; `README.md` and `skills.sh.json`
+      list every published skill.
+- [ ] **Review and governance gates**: affected skills are exercised against a
+      synthetic fixture; behavior-bearing surfaces are reviewed for consistency;
+      structural or invariant changes carry an ADR with compatibility and
+      migration impact; constitution amendments precede conflicting behavior.
+
+Principles I–VII admit no recorded exception: a violating plan must be changed,
+not justified in Complexity Tracking.
 
 ## Project Structure
 
@@ -105,7 +146,8 @@ directories captured above]
 
 ## Complexity Tracking
 
-> **Fill ONLY if Constitution Check has violations that must be justified**
+> **Fill ONLY for unresolved non-principle governance complexity. A record here
+> never waives a constitutional MUST.**
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|

@@ -1,17 +1,17 @@
-# 0001 — Separar framework e vault
+# 0001 — Separate the framework and vault
 
-## Decisão
+## Decision
 
-Manter o framework em `okf-wiki-skills` e criar um vault privado separado,
-chamado Real Second Brain.
+Keep the framework in `okf-wiki-skills` and create a separate private vault
+called Real Second Brain.
 
-## Contexto
+## Context
 
-O vault PARA existente não será migrado em massa. O novo vault permite validar
-o método sem alterar o acervo anterior. O framework precisa ser publicável sem
-expor conteúdo privado.
+The existing PARA vault will not be migrated in bulk. The new vault allows the
+method to be validated without changing the previous collection. The framework
+must be publishable without exposing private content.
 
-## Consequências
+## Consequences
 
-As skills carregam invariantes e pontos de extensão. A instância do método
-mantém decisões específicas em `wiki/governance/`.
+Skills carry invariants and extension points. Each method instance keeps its
+specific decisions under `wiki/governance/`.

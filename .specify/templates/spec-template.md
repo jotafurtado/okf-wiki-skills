@@ -83,6 +83,13 @@
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.
   Fill them out with the right functional requirements.
+
+  Before finalizing requirements:
+  - Load .specify/memory/constitution.md.
+  - Express every constitution-driven obligation that requires buildable or
+    verifiable work as a requirement or measurable success criterion.
+  - Do not introduce an exception to a constitutional MUST. Constitution
+    amendments are a separate, explicit workflow.
 -->
 
 ### Functional Requirements
@@ -129,3 +136,9 @@
 - [Assumption about scope boundaries, e.g., "Mobile support is out of scope for v1"]
 - [Assumption about data/environment, e.g., "Existing authentication system will be reused"]
 - [Dependency on existing system/service, e.g., "Requires access to the existing user profile API"]
+
+<!--
+  Framework-owned specifications are written in English. Vault content may use
+  the language declared by that vault, but identifiers, paths, and fields remain
+  English.
+-->

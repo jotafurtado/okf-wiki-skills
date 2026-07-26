@@ -7,11 +7,21 @@ description: "Task list template for feature implementation"
 
 **Input**: Design documents from `/specs/[###-feature-name]/`
 
-**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
+**Prerequisites**: plan.md (required), spec.md (required for user stories),
+constitution.md, research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: The examples below include test tasks. Tests are OPTIONAL unless they
+are explicitly requested by the feature specification or required by the
+constitution.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
+
+**Constitution obligations**: Tasks required by
+`.specify/memory/constitution.md` are mandatory, even when tests are otherwise
+optional. Include applicable automated gates, synthetic-fixture exercises,
+behavioral-surface review evidence, documentation synchronization, ADRs, and
+migration work. Place blocking governance work before any task that would
+otherwise conflict with the constitution.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -157,6 +167,9 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
 - [ ] TXXX Security hardening
 - [ ] TXXX Run quickstart.md validation
+- [ ] TXXX Run every applicable automated constitution gate
+- [ ] TXXX Record required behavioral-surface and synthetic-fixture review evidence
+- [ ] TXXX Synchronize README.md, skills.sh.json, ADRs, and migration guidance
 
 ---
 
