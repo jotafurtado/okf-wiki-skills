@@ -1,0 +1,27 @@
+[
+  {
+    "prompt": "Add this PDF to my OKF Wiki sources, but do not ingest it yet.",
+    "expected_output": "Does not invoke okf-wiki-ingest; routes the immutable source capture to okf-wiki-capture and stops before concept creation.",
+    "files": []
+  },
+  {
+    "prompt": "Save this web page as an immutable source before we extract concepts from it.",
+    "expected_output": "Does not invoke okf-wiki-ingest; routes the snapshot request to okf-wiki-capture and waits for a later ingest request.",
+    "files": []
+  },
+  {
+    "prompt": "Capture this PDF again, but do not create another copy if it is already present.",
+    "expected_output": "Does not invoke okf-wiki-ingest; routes duplicate detection to okf-wiki-capture and creates no concepts.",
+    "files": []
+  },
+  {
+    "prompt": "This source is already in sources/. Compile it into concepts and update the wiki index.",
+    "expected_output": "Invokes okf-wiki-ingest, compiles the captured source into governed concepts, and updates the index without recapturing the source.",
+    "files": []
+  },
+  {
+    "prompt": "What does my wiki say about source provenance? Do not add anything.",
+    "expected_output": "Does not invoke okf-wiki-ingest; routes the read-only question to okf-wiki-query.",
+    "files": []
+  }
+]

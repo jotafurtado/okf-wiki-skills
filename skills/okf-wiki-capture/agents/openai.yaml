@@ -1,4 +1,4 @@
 interface:
   display_name: "OKF Wiki Capture"
-  short_description: "Capture immutable knowledge sources."
-  default_prompt: "Capture this source for my OKF Wiki."
+  short_description: "Capture immutable sources with stable identity."
+  default_prompt: "Capture this source for my OKF Wiki, report duplicates, and do not ingest it."
