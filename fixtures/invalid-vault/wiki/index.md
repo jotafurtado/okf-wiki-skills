@@ -1,5 +1,5 @@
 ---
-okf_version: "0.1"
+okf_version: "0.2"
 ---
 
 # Invalid fixture index
@@ -12,3 +12,4 @@ okf_version: "0.1"
 [Missing profile](concepts/missing-profile.md)
 [No citations](concepts/no-citations.md)
 [Orphan](concepts/orphan.md)
+[Malformed v0.2 families](concepts/v02-invalid.md)

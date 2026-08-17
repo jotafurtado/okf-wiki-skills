@@ -2,7 +2,9 @@
 type: Unknown
 origin: ai-assisted
 sensitivity: public
-sources: [missing.md]
+sources:
+  - id: missing-source
+    resource: missing.md
 conversion:
   tool: converter
   version: 1

@@ -1,6 +1,5 @@
 ---
-type: Governance
-title: OKF Wiki index
+okf_version: "0.2"
 ---
 
 # Index

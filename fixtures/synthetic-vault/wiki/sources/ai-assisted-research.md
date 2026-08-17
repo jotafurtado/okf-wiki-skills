@@ -6,9 +6,10 @@ tags: [research, synthetic]
 origin: ai-assisted
 source_kind: knowledge-note
 sensitivity: public
+generated: { by: fixture/1.0, at: 2026-07-24T00:00:00Z }
 sources:
-  - source://sessions/ai-assisted-research
-timestamp: 2026-07-24T00:00:00Z
+  - id: research-session
+    resource: source://sessions/ai-assisted-research
 ---
 
 # Summary

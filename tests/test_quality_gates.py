@@ -6,7 +6,15 @@ def test_fixture_declarations_exist():
 
 def test_expected_findings_name_rules_and_paths():
     declared = Path("fixtures/invalid-vault/expected-findings.md").read_text(encoding="utf-8")
-    for rule in ("frontmatter-missing", "frontmatter-unsupported", "type-missing", "type-not-allowed", "profile-missing", "source-ref-broken", "origin-not-allowed", "sensitivity-not-allowed", "relation-not-allowed", "link-broken", "citations-missing", "orphan-concept", "index-gap"):
+    rules = (
+        "frontmatter-missing", "frontmatter-unsupported", "type-missing",
+        "type-not-allowed", "profile-missing", "source-ref-broken",
+        "sources-invalid", "sources-missing", "generated-invalid",
+        "verified-invalid", "status-invalid", "stale-after-invalid",
+        "origin-not-allowed", "sensitivity-not-allowed",
+        "relation-not-allowed", "link-broken", "orphan-concept", "index-gap",
+    )
+    for rule in rules:
         assert rule in declared
 
 def test_failure_reports_name_attempted_and_unwritten_paths():
