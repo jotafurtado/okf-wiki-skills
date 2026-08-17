@@ -61,11 +61,14 @@ def test_init_rejects_a_stale_plan_without_overwriting(tmp_path):
 
 def test_failed_apply_rolls_back_all_written_files(tmp_path, monkeypatch, capsys):
     values = json.loads(Path("tests/data/answers-default.json").read_text())
-    plan = {"mode": "init", "requires_git_initialization": False, "answers": values, "conflicts": [], "updates": []}
+    plan = {"mode": "init", "requires_git_initialization": False, "state_fingerprint": setup.state_fingerprint(tmp_path), "answers": values, "conflicts": [], "updates": []}
     monkeypatch.setattr(setup, "manifest_bytes", lambda *_args: (_ for _ in ()).throw(OSError("manifest write failed")))
     assert setup.apply(tmp_path, plan, False, []) == 1
     assert not (tmp_path / "AGENTS.md").exists()
     assert not (tmp_path / ".okf-framework.yml").exists()
+    assert not (tmp_path / "sources").exists()
+    assert not (tmp_path / "outputs").exists()
+    assert not (tmp_path / "wiki").exists()
     report = capsys.readouterr().err
     assert "rolled back" in report and "attempted=" in report and "not_written=" in report
 
@@ -73,8 +76,18 @@ def test_failed_apply_rolls_back_all_written_files(tmp_path, monkeypatch, capsys
 def test_failed_apply_removes_new_vault(tmp_path, monkeypatch):
     values = json.loads(Path("tests/data/answers-default.json").read_text())
     vault = tmp_path / "new-vault"
-    plan = {"mode": "init", "requires_git_initialization": False, "answers": values, "conflicts": [], "updates": []}
+    plan = {"mode": "init", "requires_git_initialization": False, "state_fingerprint": setup.state_fingerprint(vault), "answers": values, "conflicts": [], "updates": []}
     monkeypatch.setattr(setup, "manifest_bytes", lambda *_args: (_ for _ in ()).throw(OSError("manifest write failed")))
+
+    assert setup.apply(vault, plan, False, []) == 1
+    assert not vault.exists()
+
+
+def test_staging_failure_removes_new_vault(tmp_path, monkeypatch):
+    values = json.loads(Path("tests/data/answers-default.json").read_text())
+    vault = tmp_path / "new-vault"
+    plan = {"mode": "init", "requires_git_initialization": False, "state_fingerprint": setup.state_fingerprint(vault), "answers": values, "conflicts": [], "updates": []}
+    monkeypatch.setattr(setup.tempfile, "mkdtemp", lambda **_kwargs: (_ for _ in ()).throw(OSError("staging failed")))
 
     assert setup.apply(vault, plan, False, []) == 1
     assert not vault.exists()

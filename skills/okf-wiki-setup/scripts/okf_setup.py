@@ -195,6 +195,8 @@ def apply(vault: Path, plan: dict[str, object], initialize_git: bool, choices: l
     if plan.get("mode") == "abort": return 2
     if plan.get("requires_git_initialization") and not initialize_git:
         print("Git initialization consent is required", file=sys.stderr); return 2
+    if plan.get("mode") in {"init", "adopt", "update"} and not plan.get("state_fingerprint"):
+        print("Plan has no state fingerprint; recompute it before applying", file=sys.stderr); return 2
     plan_file = plan_path.resolve() if plan_path else None
     current_fingerprints = {state_fingerprint(vault, ignored=plan_file)}
     if plan_file:
@@ -213,7 +215,13 @@ def apply(vault: Path, plan: dict[str, object], initialize_git: bool, choices: l
     created_vault = not vault.exists()
     if created_vault:
         vault.mkdir(parents=True)
-    stage = Path(tempfile.mkdtemp(prefix=".okf-setup-staging-", dir=vault))
+    try:
+        stage = Path(tempfile.mkdtemp(prefix=".okf-setup-staging-", dir=vault))
+    except Exception as exc:
+        if created_vault:
+            shutil.rmtree(vault, ignore_errors=True)
+        print(f"apply failed before staging: {exc}", file=sys.stderr)
+        return 1
     changes: list[tuple[Path, Path | None]] = []; created_git = False; journal = stage / "journal.jsonl"
     created_dirs: list[Path] = []
     completed = False
@@ -249,7 +257,7 @@ def apply(vault: Path, plan: dict[str, object], initialize_git: bool, choices: l
             commit(target, data, path + (".alongside" if target.name.endswith(".new.md") else ""))
         for folder in ("sources/originals", "sources/captures", "sources/sessions", "outputs", "wiki/concepts", "wiki/sources", "wiki/synthesis"):
             folder_path = vault / folder
-            if not folder_path.exists(): folder_path.mkdir(parents=True, exist_ok=True); created_dirs.append(folder_path)
+            if not folder_path.exists(): ensure_parent(folder_path / ".keep")
         if initialize_git and git_required(vault):
             created_git = True
             subprocess.run(["git", "init", "-b", "main", str(vault)], check=True, stdout=subprocess.DEVNULL)
