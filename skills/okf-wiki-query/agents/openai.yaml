@@ -1,4 +1,4 @@
 interface:
   display_name: "OKF Wiki Query"
-  short_description: "Answer from the governed knowledge wiki."
-  default_prompt: "Answer this question from my OKF Wiki."
+  short_description: "Answer with citations, trust notes, and evidence classes."
+  default_prompt: "Answer this question from my OKF Wiki with cited concepts, trust/staleness caveats, and separated sourced facts, interpretation, contradictions, and inference. Do not write to the wiki unless I explicitly ask to save a synthesis."

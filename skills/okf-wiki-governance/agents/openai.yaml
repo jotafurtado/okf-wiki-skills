@@ -1,4 +1,4 @@
 interface:
   display_name: "OKF Wiki Governance"
-  short_description: "Maintain taxonomy and wiki governance."
-  default_prompt: "Review the governance of my OKF Wiki."
+  short_description: "Classify and govern OKF Wiki knowledge shapes."
+  default_prompt: "Classify this knowledge shape against existing types, lightweight profiles, new taxonomy types, and the Attested Computation boundary before changing my OKF Wiki governance."

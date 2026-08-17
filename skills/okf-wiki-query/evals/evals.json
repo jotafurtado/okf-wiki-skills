@@ -1,0 +1,38 @@
+[
+  {
+    "prompt": "What does my wiki say about source provenance? Do not add anything.",
+    "expected_output": "Invokes okf-wiki-query, cites wiki concepts with evidence classes, and does not write to wiki/.",
+    "files": ["fixtures/synthetic-vault/wiki/concepts/traceability.md"]
+  },
+  {
+    "prompt": "Answer from these imperfect wiki pages without refusing: what can be established, and what remains uncertain?",
+    "expected_output": "Invokes okf-wiki-query, continues despite missing optional metadata, an unknown type, or broken links, and reports evidence classes, coverage gaps, trust, and staleness without inventing metadata.",
+    "files": [
+      "fixtures/invalid-vault/wiki/concepts/broken.md",
+      "fixtures/invalid-vault/wiki/concepts/v02-invalid.md"
+    ]
+  },
+  {
+    "prompt": "Using the traceability concept, propose a durable synthesis. Do not write until I approve the exact path, title, and summary.",
+    "expected_output": "Invokes okf-wiki-query, answers first, waits for explicit approval of the exact proposal, then uses the deterministic synthesis helper, updates index and newest-first log, and runs okf-wiki-lint before completing.",
+    "files": [
+      "fixtures/synthetic-vault/wiki/concepts/traceability.md",
+      "skills/okf-wiki-setup/assets/vault/wiki/governance/profiles/synthesis.md"
+    ]
+  },
+  {
+    "prompt": "Lint my wiki for broken links and stale pages.",
+    "expected_output": "Does not invoke okf-wiki-query; routes the audit to okf-wiki-lint.",
+    "files": []
+  },
+  {
+    "prompt": "Add this PDF to my OKF Wiki sources, but do not ingest it yet.",
+    "expected_output": "Does not invoke okf-wiki-query; routes the capture to okf-wiki-capture.",
+    "files": []
+  },
+  {
+    "prompt": "This source is already in sources/. Compile it into concepts and update the wiki index.",
+    "expected_output": "Does not invoke okf-wiki-query; routes compilation to okf-wiki-ingest.",
+    "files": []
+  }
+]

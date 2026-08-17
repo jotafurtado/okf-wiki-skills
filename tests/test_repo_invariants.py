@@ -17,6 +17,7 @@ def test_vendored_validator_is_identical():
     canonical = Path("skills/okf-wiki-lint/scripts/validate_governance.py").read_bytes()
     assert canonical == Path("skills/okf-wiki-setup/scripts/validate_governance.py").read_bytes()
     assert canonical == Path("skills/okf-wiki-ingest/scripts/validate_governance.py").read_bytes()
+    assert canonical == Path("skills/okf-wiki-query/scripts/validate_governance.py").read_bytes()
 
 def test_skill_metadata_and_listings():
     names = []
@@ -24,6 +25,7 @@ def test_skill_metadata_and_listings():
     runtime_dependencies = {
         "okf-wiki-capture": ("MarkItDown",),
         "okf-wiki-ingest": ("Python",),
+        "okf-wiki-query": ("Python",),
         "okf-wiki-lint": ("Python",),
         "okf-wiki-setup": ("Python", "Git"),
     }

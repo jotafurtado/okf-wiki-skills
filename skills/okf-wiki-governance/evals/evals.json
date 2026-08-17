@@ -1,0 +1,27 @@
+[
+  {
+    "prompt": "This recurring legal agreement needs parties and governing-law fields, but it should keep the Artifact lifecycle. How should the wiki model it?",
+    "expected_output": "Invokes okf-wiki-governance and selects a lightweight profile on Artifact rather than a new taxonomy type.",
+    "files": [
+      "skills/okf-wiki-governance/references/classification.md",
+      "skills/okf-wiki-governance/references/profile-template.md"
+    ]
+  },
+  {
+    "prompt": "Record the verified result of worker v2.1 over a hashed input, including its output hash and CI receipt.",
+    "expected_output": "Invokes okf-wiki-governance and selects Attested Computation only after checking executor, inputs, environment, output, receipt or attester, and verification status.",
+    "files": [
+      "skills/okf-wiki-governance/references/classification.md"
+    ]
+  },
+  {
+    "prompt": "Create a brand-new OKF Wiki vault for me.",
+    "expected_output": "Does not invoke okf-wiki-governance; routes initial vault creation to okf-wiki-setup.",
+    "files": []
+  },
+  {
+    "prompt": "Add this captured report to my existing wiki concepts.",
+    "expected_output": "Does not invoke okf-wiki-governance; routes source compilation to okf-wiki-ingest.",
+    "files": []
+  }
+]
