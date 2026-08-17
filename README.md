@@ -19,7 +19,7 @@ immutable     OKF       deliverables
 - `sources/` stores immutable originals, web captures, conversions,
   transcripts, and reviewed AI-assisted knowledge notes.
 - `wiki/` is the agent-maintained OKF bundle. It contains concepts,
-  governance, `index.md`, and an append-only `log.md`.
+  governance, `index.md`, and a newest-first dated `log.md`.
 - `outputs/` holds reports, emails, and other directed material. Outputs never
   become durable knowledge without explicit user approval.
 
@@ -86,20 +86,21 @@ npx skills add jotafurtado/okf-wiki-skills@okf-wiki-setup
   templates, and synthetic fixtures—never vault content.
 
 ## Repository layout
-
 ```text
-docs/        Method and architecture decisions
+docs/        Method, current ADRs, historical decisions, and current intent
 fixtures/    Synthetic vault fixtures
 skills/      Agent Skills packages, including distributed assets and scripts
 ```
 
-Read [the method](docs/method.md) and the [architecture decisions](docs/decisions/)
-before adapting the framework. The repository is currently in a pilot phase.
+Read [the method](docs/method.md), [current ADRs](docs/adr/), and the
+[historical architecture decisions](docs/decisions/) before adapting the
+framework. Current readiness and next-work notes live in
+[docs/intent](docs/intent/). The repository is currently in a pilot phase.
 
 ## Acknowledgements
 
 - **Open Knowledge Format (OKF):** this project independently implements a
-  workflow compatible with the OKF v0.1 specification published in
+  workflow compatible with the OKF v0.2 specification published in
   [GoogleCloudPlatform/knowledge-catalog](https://github.com/GoogleCloudPlatform/knowledge-catalog).
   That repository is licensed under Apache-2.0.
 - **Second Brain:** the `sources → wiki → outputs` operational model and the
