@@ -177,6 +177,29 @@ def test_apply_rejects_symlinked_managed_target(tmp_path):
     assert (tmp_path / "AGENTS.md").is_symlink()
 
 
+def test_apply_rejects_symlinked_managed_ancestor(tmp_path):
+    values = json.loads(Path("tests/data/answers-default.json").read_text())
+    outside = tmp_path.parent / f"{tmp_path.name}-outside-wiki"
+    outside.mkdir()
+    (outside / "index.md").write_text("operator index\n")
+    (tmp_path / "wiki").symlink_to(outside, target_is_directory=True)
+    plan = {
+        "mode": "update",
+        "requires_git_initialization": False,
+        "state_fingerprint": setup.state_fingerprint(tmp_path),
+        "answers": values,
+        "conflicts": [],
+        "updates": ["wiki/index.md"],
+        "creates": [],
+    }
+
+    assert setup.apply(tmp_path, plan, False, [], "all") == 1
+    assert (outside / "index.md").read_text() == "operator index\n"
+    assert (tmp_path / "wiki").is_symlink()
+
+
+
+
 def test_atomic_replace_failure_preserves_customized_file(tmp_path, monkeypatch):
     values = json.loads(Path("tests/data/answers-default.json").read_text())
     managed = tmp_path / "AGENTS.md"
