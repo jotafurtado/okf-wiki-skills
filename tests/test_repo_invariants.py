@@ -14,13 +14,16 @@ def parse_frontmatter(content: str) -> dict[str, str]:
     }
 
 def test_vendored_validator_is_identical():
-    assert Path("skills/okf-wiki-lint/scripts/validate_governance.py").read_bytes() == Path("skills/okf-wiki-setup/scripts/validate_governance.py").read_bytes()
+    canonical = Path("skills/okf-wiki-lint/scripts/validate_governance.py").read_bytes()
+    assert canonical == Path("skills/okf-wiki-setup/scripts/validate_governance.py").read_bytes()
+    assert canonical == Path("skills/okf-wiki-ingest/scripts/validate_governance.py").read_bytes()
 
 def test_skill_metadata_and_listings():
     names = []
     skills_dir = Path("skills")
     runtime_dependencies = {
         "okf-wiki-capture": ("MarkItDown",),
+        "okf-wiki-ingest": ("Python",),
         "okf-wiki-lint": ("Python",),
         "okf-wiki-setup": ("Python", "Git"),
     }

@@ -1,4 +1,4 @@
 interface:
   display_name: "OKF Wiki Ingest"
-  short_description: "Compile sources into an OKF wiki."
-  default_prompt: "Ingest this source into my OKF Wiki."
+  short_description: "Compile approved sources into governed concepts."
+  default_prompt: "Ingest this captured source into my OKF Wiki; show takeaways before writing and update existing concepts on re-ingestion."
