@@ -80,17 +80,25 @@ def read_manifest(vault: Path) -> dict[str, object] | None:
 def render_assets(answers: dict[str, object]) -> dict[str, bytes]:
     rendered: dict[str, bytes] = {}
     retained = set(answers.get("retained_types", []))
+    if retained:
+        retained.update({"Source", "Concept", "Governance", "Attested Computation"})
     for source in sorted(ASSETS.rglob("*")):
         if not source.is_file(): continue
         rel = source.relative_to(ASSETS)
         target = ".gitignore" if rel.name == "gitignore.template" else str(rel)
         text = source.read_text(encoding="utf-8")
+        text = text.replace("{{vault_name}}", str(answers.get("vault_name", "OKF Wiki")))
         text = text.replace("{{content_language}}", str(answers.get("content_language", "en")))
         text = text.replace("{{default_sensitivity}}", str(answers.get("default_sensitivity", "private")))
         text = text.replace("{{authorized_providers}}", yaml_scalar(answers.get("authorized_providers", [])))
         if rel.as_posix().endswith("taxonomy.md") and retained:
-            lines = [line for line in text.splitlines() if not line.startswith("allowed_types:")]
-            lines.insert(4, "allowed_types: [" + ", ".join(sorted(retained)) + "]")
+            lines = text.splitlines()
+            for index, line in enumerate(lines):
+                if line.startswith("allowed_types:"):
+                    template_types = parse_scalar(line.split(":", 1)[1])
+                    selected = [item for item in template_types if item in retained]
+                    lines[index] = "allowed_types: [" + ", ".join(selected) + "]"
+                    break
             text = "\n".join(lines) + "\n"
         rendered[target] = text.encode()
     return rendered
@@ -99,13 +107,13 @@ def render_assets(answers: dict[str, object]) -> dict[str, bytes]:
 def git_required(vault: Path) -> bool:
     return not (vault / ".git").exists()
 
-
-def state_fingerprint(vault: Path, ignored: Path | None = None) -> str:
+def state_fingerprint(vault: Path, ignored: Path | None = None, empty: Path | None = None) -> str:
     """Fingerprint every existing file except transient setup state."""
     parts = []
     for path in sorted(vault.rglob("*")):
         if path.is_file() and path != ignored and ".git" not in path.parts and ".okf-setup-staging" not in path.parts:
-            parts.append(f"{path.relative_to(vault)}:{digest(path.read_bytes())}")
+            data = b"" if path == empty else path.read_bytes()
+            parts.append(f"{path.relative_to(vault)}:{digest(data)}")
     return digest("\n".join(parts).encode())
 
 
@@ -129,10 +137,10 @@ def build_plan(vault: Path, answers: dict[str, object] | None) -> dict[str, obje
         invalid = validate_adoption(vault)
         if invalid: return {"mode": "abort", "vault": str(vault), "abort_reason": invalid}
         rendered = render_assets(answers)
-        exists = any(vault.iterdir())
+        exists = vault.exists() and any(vault.iterdir())
         creates = [p for p in rendered if not (vault / p).exists()]
         return {"mode": "adopt" if exists else "init", "vault": str(vault), "framework_version": FRAMEWORK_VERSION,
-                "answers": answers, "creates": creates, "untouched": [str(p.relative_to(vault)) for p in vault.rglob("*") if p.is_file() and str(p.relative_to(vault)) not in rendered],
+                "answers": answers, "creates": creates, "untouched": [str(p.relative_to(vault)) for p in vault.rglob("*") if p.is_file()],
                 "updates": [], "conflicts": [], "requires_git_initialization": git_required(vault), "state_fingerprint": state_fingerprint(vault)}
     invalid = validate_adoption(vault)
     if invalid:
@@ -172,13 +180,14 @@ def write_manifest(vault: Path, answers: dict[str, object], files: dict[str, byt
     (vault / MANIFEST).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def manifest_bytes(answers: dict[str, object], files: dict[str, bytes]) -> bytes:
+def manifest_bytes(answers: dict[str, object], files: dict[str, bytes | str]) -> bytes:
     lines = [f"framework_version: {FRAMEWORK_VERSION}", f"generated: {datetime.now(timezone.utc).isoformat()}", "answers:"]
     for key, value in answers.items():
         lines.append(f"  {key}: {yaml_scalar(value)}")
     lines.append("files:")
     for path, data in sorted(files.items()):
-        lines += [f"  - path: {path}", f"    sha256: {digest(data)}", f"    template: assets/vault/{path}", "    rendered: true"]
+        sha256 = data if isinstance(data, str) else digest(data)
+        lines += [f"  - path: {path}", f"    sha256: {sha256}", f"    template: assets/vault/{path}", "    rendered: true"]
     return ("\n".join(lines) + "\n").encode()
 
 
@@ -186,7 +195,11 @@ def apply(vault: Path, plan: dict[str, object], initialize_git: bool, choices: l
     if plan.get("mode") == "abort": return 2
     if plan.get("requires_git_initialization") and not initialize_git:
         print("Git initialization consent is required", file=sys.stderr); return 2
-    if plan.get("mode") == "update" and plan.get("state_fingerprint") and plan["state_fingerprint"] != state_fingerprint(vault, plan_path.resolve() if plan_path else None):
+    plan_file = plan_path.resolve() if plan_path else None
+    current_fingerprints = {state_fingerprint(vault, ignored=plan_file)}
+    if plan_file:
+        current_fingerprints.add(state_fingerprint(vault, empty=plan_file))
+    if plan.get("state_fingerprint") and plan["state_fingerprint"] not in current_fingerprints:
         print("Plan is stale; recompute it before applying", file=sys.stderr); return 2
     expected_choices = {str(x["path"]) for x in plan.get("conflicts", [])}
     chosen = {x.split("=", 1)[0]: x.split("=", 1)[1] for x in choices if "=" in x}
@@ -197,9 +210,14 @@ def apply(vault: Path, plan: dict[str, object], initialize_git: bool, choices: l
     if updates and (accepted_updates is None or not accepted <= updates):
         print("Every offered update requires an explicit accepted update list", file=sys.stderr); return 2
     answers = plan.get("answers", {}); rendered = render_assets(answers if isinstance(answers, dict) else {})
+    created_vault = not vault.exists()
+    if created_vault:
+        vault.mkdir(parents=True)
     stage = Path(tempfile.mkdtemp(prefix=".okf-setup-staging-", dir=vault))
     changes: list[tuple[Path, Path | None]] = []; created_git = False; journal = stage / "journal.jsonl"
     created_dirs: list[Path] = []
+    completed = False
+    recovery_saved = False
 
     def ensure_parent(path: Path) -> None:
         missing = []
@@ -233,15 +251,18 @@ def apply(vault: Path, plan: dict[str, object], initialize_git: bool, choices: l
             folder_path = vault / folder
             if not folder_path.exists(): folder_path.mkdir(parents=True, exist_ok=True); created_dirs.append(folder_path)
         if initialize_git and git_required(vault):
-            subprocess.run(["git", "init", "-b", "main", str(vault)], check=True, stdout=subprocess.DEVNULL); created_git = True
-        managed = {p: d for p, d in rendered.items() if p in to_write}
+            created_git = True
+            subprocess.run(["git", "init", "-b", "main", str(vault)], check=True, stdout=subprocess.DEVNULL)
+        managed: dict[str, bytes | str] = {p: d for p, d in rendered.items() if p in to_write}
         if plan.get("mode") == "update":
             existing = read_manifest(vault) or {}
             for item in existing.get("files", []):
                 if isinstance(item, dict) and isinstance(item.get("path"), str) and item["path"] not in managed:
                     current = vault / item["path"]
-                    if current.exists(): managed[item["path"]] = current.read_bytes()
+                    if current.exists():
+                        managed[item["path"]] = str(item.get("sha256", ""))
         commit(vault / MANIFEST, manifest_bytes(answers if isinstance(answers, dict) else {}, managed), MANIFEST)
+        completed = True
     except Exception as exc:
         attempted = [str(path.relative_to(vault)) for path, _ in changes]
         skipped = sorted(set(rendered) - set(to_write))
@@ -257,6 +278,7 @@ def apply(vault: Path, plan: dict[str, object], initialize_git: bool, choices: l
             try: folder.rmdir()
             except OSError: pass
         if rollback_failures:
+            recovery_saved = True
             shutil.copy2(journal, vault / ".okf-setup-recovery.jsonl")
             print(f"apply failed; attempted={attempted}; not_written={skipped}; recovery journal saved: {exc}; {'; '.join(rollback_failures)}", file=sys.stderr)
             return 3
@@ -265,6 +287,8 @@ def apply(vault: Path, plan: dict[str, object], initialize_git: bool, choices: l
         return 1
     finally:
         shutil.rmtree(stage, ignore_errors=True)
+        if created_vault and not completed and not recovery_saved:
+            shutil.rmtree(vault, ignore_errors=True)
     print("applied")
     return 0
 
@@ -280,7 +304,7 @@ def main() -> int:
         if args.command == "status" and answers is None and not (vault / MANIFEST).exists():
             invalid = validate_adoption(vault)
             plan = {"mode": "abort", "vault": str(vault), "abort_reason": invalid} if invalid else {
-                "mode": "adopt" if any(vault.iterdir()) else "init", "vault": str(vault),
+                "mode": "adopt" if vault.exists() and any(vault.iterdir()) else "init", "vault": str(vault),
                 "framework_version": FRAMEWORK_VERSION, "requires_git_initialization": git_required(vault),
             }
             print(json.dumps(plan, indent=2) if args.format == "json" else plan)

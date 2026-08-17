@@ -40,6 +40,25 @@ def test_declining_git_or_update_acceptance_writes_nothing(tmp_path):
     assert setup.apply(tmp_path, plan, False, []) == 2
     assert (tmp_path / "AGENTS.md").read_text() == "old\n"
 
+
+def test_init_rejects_a_stale_plan_without_overwriting(tmp_path):
+    values = json.loads(Path("tests/data/answers-default.json").read_text())
+    vault = tmp_path / "new-vault"
+    plan = {
+        "mode": "init",
+        "requires_git_initialization": False,
+        "state_fingerprint": setup.state_fingerprint(vault),
+        "answers": values,
+        "conflicts": [],
+        "updates": [],
+    }
+    vault.mkdir()
+    existing = vault / "AGENTS.md"
+    existing.write_text("arrived after planning\n")
+
+    assert setup.apply(vault, plan, False, []) == 2
+    assert existing.read_text() == "arrived after planning\n"
+
 def test_failed_apply_rolls_back_all_written_files(tmp_path, monkeypatch, capsys):
     values = json.loads(Path("tests/data/answers-default.json").read_text())
     plan = {"mode": "init", "requires_git_initialization": False, "answers": values, "conflicts": [], "updates": []}
@@ -50,6 +69,40 @@ def test_failed_apply_rolls_back_all_written_files(tmp_path, monkeypatch, capsys
     report = capsys.readouterr().err
     assert "rolled back" in report and "attempted=" in report and "not_written=" in report
 
+
+def test_failed_apply_removes_new_vault(tmp_path, monkeypatch):
+    values = json.loads(Path("tests/data/answers-default.json").read_text())
+    vault = tmp_path / "new-vault"
+    plan = {"mode": "init", "requires_git_initialization": False, "answers": values, "conflicts": [], "updates": []}
+    monkeypatch.setattr(setup, "manifest_bytes", lambda *_args: (_ for _ in ()).throw(OSError("manifest write failed")))
+
+    assert setup.apply(vault, plan, False, []) == 1
+    assert not vault.exists()
+
+
+def test_failed_git_initialization_removes_partial_repository(tmp_path, monkeypatch):
+    values = json.loads(Path("tests/data/answers-default.json").read_text())
+    existing = tmp_path / "notes.md"
+    existing.write_text("keep\n")
+    plan = {
+        "mode": "adopt",
+        "requires_git_initialization": True,
+        "state_fingerprint": setup.state_fingerprint(tmp_path),
+        "answers": values,
+        "conflicts": [],
+        "updates": [],
+    }
+
+    def fail_git_init(*_args, **_kwargs):
+        (tmp_path / ".git").mkdir()
+        raise subprocess.CalledProcessError(1, "git init")
+
+    monkeypatch.setattr(setup.subprocess, "run", fail_git_init)
+
+    assert setup.apply(tmp_path, plan, True, []) == 1
+    assert existing.read_text() == "keep\n"
+    assert not (tmp_path / ".git").exists()
+
 def test_failed_update_restores_the_customized_file(tmp_path, monkeypatch):
     values = json.loads(Path("tests/data/answers-default.json").read_text())
     (tmp_path / "AGENTS.md").write_text("before\n")
@@ -57,6 +110,29 @@ def test_failed_update_restores_the_customized_file(tmp_path, monkeypatch):
     monkeypatch.setattr(setup, "manifest_bytes", lambda *_args: (_ for _ in ()).throw(OSError("manifest write failed")))
     assert setup.apply(tmp_path, plan, False, [], "all") == 1
     assert (tmp_path / "AGENTS.md").read_text() == "before\n"
+
+
+def test_kept_customization_remains_a_conflict_on_later_updates(tmp_path, monkeypatch):
+    values = json.loads(Path("tests/data/answers-default.json").read_text())
+    (tmp_path / ".git").mkdir()
+    rendered = setup.render_assets(values)
+    for path, data in rendered.items():
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    setup.write_manifest(tmp_path, values, rendered)
+    (tmp_path / "AGENTS.md").write_text("custom instructions\n")
+
+    updated = dict(rendered)
+    updated["AGENTS.md"] = b"new framework instructions\n"
+    monkeypatch.setattr(setup, "render_assets", lambda _answers: updated)
+    plan = setup.build_plan(tmp_path, None)
+    assert {conflict["path"] for conflict in plan["conflicts"]} == {"AGENTS.md"}
+    assert setup.apply(tmp_path, plan, False, ["AGENTS.md=keep"]) == 0
+
+    later = setup.build_plan(tmp_path, None)
+    assert "AGENTS.md" not in later["updates"]
+    assert {conflict["path"] for conflict in later["conflicts"]} == {"AGENTS.md"}
 
 def test_conflicts_require_independent_choices(tmp_path):
     (tmp_path / "AGENTS.md").write_text("custom agent\n")

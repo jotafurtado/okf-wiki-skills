@@ -3,4 +3,5 @@ Thumbs.db
 *.tmp
 .trash/
 .obsidian/workspace*
-.okf-setup-staging/
+.okf-setup-staging-*/
+.okf-setup-recovery.jsonl

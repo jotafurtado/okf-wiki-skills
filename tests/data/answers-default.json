@@ -1,1 +1,1 @@
-{"vault_name":"Test Vault","content_language":"en","default_sensitivity":"private","authorized_providers":[],"retained_types":["Source","Entity","Artifact","Concept","Claim","Rule","Decision","Procedure","Event","Metric","Question","Governance"]}
+{"vault_name":"Test Vault","content_language":"en","default_sensitivity":"private","authorized_providers":[],"retained_types":["Source","Entity","Artifact","Concept","Claim","Rule","Decision","Procedure","Event","Metric","Question","Governance","Attested Computation"]}

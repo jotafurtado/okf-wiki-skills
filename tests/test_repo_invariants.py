@@ -76,6 +76,9 @@ def test_skill_metadata_and_listings():
 def test_framework_rules_declared():
     for path in (Path("AGENTS.md"), Path("CLAUDE.md")):
         text = path.read_text(encoding="utf-8")
+        if text.startswith("@"):
+            referenced = path.parent / text[1:].strip()
+            text += referenced.read_text(encoding="utf-8")
         assert "English" in text
         assert "agentskills" in text.lower() or "agent skills" in text.lower()
 
