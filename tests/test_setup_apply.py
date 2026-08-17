@@ -155,3 +155,71 @@ def test_conflicts_require_independent_choices(tmp_path):
     assert setup.apply(tmp_path, plan, False, ["AGENTS.md=keep", "CLAUDE.md=alongside"]) == 0
     assert (tmp_path / "CLAUDE.md.new.md").exists()
     assert (tmp_path / "AGENTS.md").read_text() == "custom agent\n"
+
+
+def test_apply_rejects_symlinked_managed_target(tmp_path):
+    values = json.loads(Path("tests/data/answers-default.json").read_text())
+    outside = tmp_path.parent / f"{tmp_path.name}-outside.md"
+    outside.write_text("operator data\n")
+    (tmp_path / "AGENTS.md").symlink_to(outside)
+    plan = {
+        "mode": "update",
+        "requires_git_initialization": False,
+        "state_fingerprint": setup.state_fingerprint(tmp_path),
+        "answers": values,
+        "conflicts": [],
+        "updates": ["AGENTS.md"],
+        "creates": [],
+    }
+
+    assert setup.apply(tmp_path, plan, False, [], "all") == 1
+    assert outside.read_text() == "operator data\n"
+    assert (tmp_path / "AGENTS.md").is_symlink()
+
+
+def test_atomic_replace_failure_preserves_customized_file(tmp_path, monkeypatch):
+    values = json.loads(Path("tests/data/answers-default.json").read_text())
+    managed = tmp_path / "AGENTS.md"
+    managed.write_text("operator data\n")
+    plan = {
+        "mode": "update",
+        "requires_git_initialization": False,
+        "state_fingerprint": setup.state_fingerprint(tmp_path),
+        "answers": values,
+        "conflicts": [],
+        "updates": ["AGENTS.md"],
+        "creates": [],
+    }
+    real_replace = setup.os.replace
+    failed = False
+
+    def fail_first_live_replace(source, target):
+        nonlocal failed
+        if Path(target) == managed and not failed:
+            failed = True
+            raise OSError("replace failed")
+        return real_replace(source, target)
+
+    monkeypatch.setattr(setup.os, "replace", fail_first_live_replace)
+    assert setup.apply(tmp_path, plan, False, [], "all") == 1
+    assert managed.read_text() == "operator data\n"
+
+
+def test_git_init_ignores_external_git_environment(tmp_path, monkeypatch):
+    values = json.loads(Path("tests/data/answers-default.json").read_text())
+    vault = tmp_path / "vault"
+    external_git = tmp_path / "external.git"
+    plan = {
+        "mode": "init",
+        "requires_git_initialization": True,
+        "state_fingerprint": setup.state_fingerprint(vault),
+        "answers": values,
+        "conflicts": [],
+        "updates": [],
+    }
+    monkeypatch.setenv("GIT_DIR", str(external_git))
+    monkeypatch.setenv("GIT_WORK_TREE", str(tmp_path))
+
+    assert setup.apply(vault, plan, True, []) == 0
+    assert (vault / ".git").is_dir()
+    assert not external_git.exists()

@@ -6,6 +6,7 @@ import argparse
 import difflib
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -227,7 +228,25 @@ def apply(vault: Path, plan: dict[str, object], initialize_git: bool, choices: l
     completed = False
     recovery_saved = False
 
+    def require_safe_target(path: Path) -> None:
+        lexical_vault = vault.absolute()
+        lexical_path = path.absolute()
+        try:
+            relative = lexical_path.relative_to(lexical_vault)
+        except ValueError as error:
+            raise OSError(f"target escapes vault: {path}") from error
+        current = lexical_vault
+        if current.is_symlink():
+            raise OSError(f"vault must not be a symlink: {vault}")
+        for part in relative.parts:
+            current /= part
+            if current.is_symlink():
+                raise OSError(f"target contains a symlink: {path}")
+        if not lexical_path.resolve(strict=False).is_relative_to(lexical_vault.resolve()):
+            raise OSError(f"target escapes vault: {path}")
+
     def ensure_parent(path: Path) -> None:
+        require_safe_target(path)
         missing = []
         parent = path.parent
         while parent != vault and not parent.exists():
@@ -242,9 +261,10 @@ def apply(vault: Path, plan: dict[str, object], initialize_git: bool, choices: l
         backup_path = stage / "backups" / label if existed else None
         if backup_path:
             backup_path.parent.mkdir(parents=True, exist_ok=True); backup_path.write_bytes(backup)
-        path.write_bytes(staged.read_bytes()); changes.append((path, backup_path))
+        changes.append((path, backup_path))
         with journal.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps({"path": str(path.relative_to(vault)), "replaced": existed, "backup_sha256": digest(backup) if backup else None}) + "\n")
+        os.replace(staged, path)
 
     try:
         if plan.get("mode") in {"init", "adopt"}:
@@ -260,7 +280,8 @@ def apply(vault: Path, plan: dict[str, object], initialize_git: bool, choices: l
             if not folder_path.exists(): ensure_parent(folder_path / ".keep")
         if initialize_git and git_required(vault):
             created_git = True
-            subprocess.run(["git", "init", "-b", "main", str(vault)], check=True, stdout=subprocess.DEVNULL)
+            git_environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+            subprocess.run(["git", "init", "-b", "main", str(vault)], check=True, stdout=subprocess.DEVNULL, env=git_environment)
         managed: dict[str, bytes | str] = {p: d for p, d in rendered.items() if p in to_write}
         if plan.get("mode") == "update":
             existing = read_manifest(vault) or {}
@@ -277,8 +298,13 @@ def apply(vault: Path, plan: dict[str, object], initialize_git: bool, choices: l
         rollback_failures = []
         for path, backup_path in reversed(changes):
             try:
-                if backup_path: path.write_bytes(backup_path.read_bytes())
-                else: path.unlink(missing_ok=True)
+                require_safe_target(path)
+                if backup_path:
+                    restore = backup_path.with_name(backup_path.name + ".restore")
+                    restore.write_bytes(backup_path.read_bytes())
+                    os.replace(restore, path)
+                else:
+                    path.unlink(missing_ok=True)
             except OSError as rollback_error:
                 rollback_failures.append(f"{path}: {rollback_error}")
         if created_git: shutil.rmtree(vault / ".git", ignore_errors=True)
