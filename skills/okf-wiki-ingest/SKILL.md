@@ -1,6 +1,7 @@
 ---
 name: okf-wiki-ingest
-description: Compile immutable sources into a governed, interlinked OKF Wiki. Use when the user asks to ingest a captured source, process material in sources/, or update knowledge from a new document.
+description: Compile immutable sources into a governed, interlinked OKF Wiki. Use when the user asks to ingest a captured source, process material in sources/, or update knowledge from a new document. Do NOT use for capturing raw files into sources/ (use okf-wiki-capture), answering questions from the wiki (use okf-wiki-query), modifying taxonomy or profiles without a source (use okf-wiki-governance), or bootstrapping a vault (use okf-wiki-setup).
+license: Apache-2.0
 ---
 
 # Ingest a source

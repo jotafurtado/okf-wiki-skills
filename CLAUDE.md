@@ -1,13 +1,15 @@
-## graphify
+# Agent Guidelines & Repository Rules
 
-All framework-owned artifacts and commit messages MUST be written in English.
-Vault prose may use the content language declared by that vault; identifiers,
-field names, paths, and filenames remain English.
+## Agent Skills Specification
+All skills in this repository MUST strictly follow the [Agent Skills specification](https://agentskills.io/specification) and the official [authoring best practices](https://agentskills.io/skill-creation/best-practices), including the guides for [descriptions](https://agentskills.io/skill-creation/optimizing-descriptions), [scripts](https://agentskills.io/skill-creation/using-scripts), and [evaluations](https://agentskills.io/skill-creation/evaluating-skills):
+- The skill directory name must match the `name` field in YAML frontmatter.
+- Frontmatter must declare `name`, `description` (with clear trigger criteria and negative triggers), `license: Apache-2.0`, and `compatibility` where runtime dependencies exist.
+- Apply progressive disclosure: keep root `SKILL.md` concise and delegate deep reference material to `references/`, helper tools to `scripts/`, and template files to `assets/`.
+- Provide deterministic executable helper scripts for fragile or stateful operations.
+- Discovery metadata in `agents/openai.yaml` must share a unified schema across all skills.
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+## Language Policy
+All generated tooling artifacts, code, tests, identifiers, documentation, and commit messages MUST stay in English. Vault content language remains configurable via setup.
 
-Rules:
-- For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
-- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
-- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+## Testing & Validation
+Run repository tests using `uv run --with pytest python -m pytest -q` or standard pytest. Ensure packaging invariants and metadata integrity pass.

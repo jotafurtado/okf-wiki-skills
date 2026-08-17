@@ -1,6 +1,7 @@
 ---
 name: okf-wiki-query
-description: Answer questions from a governed OKF Wiki with traceable citations. Use when the user asks what the wiki knows, requests a comparison or synthesis, or wants to explore relationships in the knowledge graph.
+description: Answer questions from a governed OKF Wiki with traceable citations. Use when the user asks what the wiki knows, requests a comparison or synthesis, or wants to explore relationships in the knowledge graph. Do NOT use for auditing wiki integrity or linting (use okf-wiki-lint), compiling sources (use okf-wiki-ingest), capturing files (use okf-wiki-capture), or modifying governance taxonomy (use okf-wiki-governance).
+license: Apache-2.0
 ---
 
 # Query the wiki

@@ -1,6 +1,8 @@
 ---
 name: okf-wiki-lint
-description: Audit an OKF Wiki for structural compliance, taxonomy violations, broken links, provenance gaps, contradictions, orphan pages and stale knowledge. Use after ingestion, before important synthesis, or when the user asks to lint, audit or health-check the wiki.
+description: Audit an OKF Wiki for structural compliance, taxonomy violations, broken links, provenance gaps, contradictions, orphan pages, and stale knowledge. Use after ingestion, before important synthesis, or when the user asks to lint, audit, or health-check the wiki. Do NOT use for bootstrapping or fixing a vault automatically (use okf-wiki-setup), answering user questions (use okf-wiki-query), or compiling sources (use okf-wiki-ingest).
+license: Apache-2.0
+compatibility: "Python >= 3.10"
 ---
 
 # Lint the wiki

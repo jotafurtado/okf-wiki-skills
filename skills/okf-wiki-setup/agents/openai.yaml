@@ -1,2 +1,4 @@
-display_name: OKF Wiki Setup
-short_description: Bootstrap, adopt, and update a governed OKF Wiki vault.
+interface:
+  display_name: "OKF Wiki Setup"
+  short_description: "Bootstrap, adopt, and update a governed OKF Wiki vault."
+  default_prompt: "Set up an OKF Wiki vault."

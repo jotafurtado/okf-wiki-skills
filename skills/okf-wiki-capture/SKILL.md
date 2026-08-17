@@ -1,6 +1,8 @@
 ---
 name: okf-wiki-capture
-description: Capture immutable inputs for an OKF Wiki. Use when adding a PDF, office document, web clipping, video transcript, existing Markdown note, or AI-assisted session conclusion to a vault's sources/ directory before ingestion.
+description: Capture immutable inputs for an OKF Wiki into sources/. Use when adding a PDF, office document, web clipping, video transcript, existing Markdown note, or AI-assisted session conclusion to a vault's sources/ directory before ingestion. Do NOT use for compiling sources into wiki concepts or creating pages in wiki/ (use okf-wiki-ingest), answering questions (use okf-wiki-query), or bootstrapping a vault (use okf-wiki-setup).
+license: Apache-2.0
+compatibility: "MarkItDown CLI"
 ---
 
 # Capture sources

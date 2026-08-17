@@ -1,6 +1,7 @@
 ---
 name: okf-wiki-governance
-description: Maintain the local taxonomy, profiles, relationship vocabulary and policy of an OKF Wiki. Use when a new knowledge shape does not fit existing governance, when reviewing type or profile changes, or when initializing governance for a vault.
+description: Maintain, extend, or review the local taxonomy, profiles, relationship vocabulary, and policy of an OKF Wiki. Use when a new knowledge shape does not fit existing governance, when reviewing type or profile changes, or when initializing governance for a vault. Do NOT use for initial vault setup (use okf-wiki-setup), routine source ingestion (use okf-wiki-ingest), capturing sources (use okf-wiki-capture), or querying the wiki (use okf-wiki-query).
+license: Apache-2.0
 ---
 
 # Govern the wiki

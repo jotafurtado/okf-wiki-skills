@@ -1,6 +1,8 @@
 ---
 name: okf-wiki-setup
-description: Bootstrap, adopt, and update a governed OKF Wiki vault. Use when creating or bringing an existing folder into the framework.
+description: Bootstrap, adopt, or update a governed OKF Wiki vault. Use when initializing a new vault, onboarding an existing directory into the framework, or updating framework templates. Do NOT use for capturing raw files into sources/ (use okf-wiki-capture), compiling sources into wiki concepts (use okf-wiki-ingest), querying or linting an existing wiki, or editing governance taxonomy (use okf-wiki-governance).
+license: Apache-2.0
+compatibility: "Python >= 3.10, Git"
 ---
 
 # Set up an OKF Wiki vault

@@ -1,9 +1,5 @@
 ## graphify
 
-All framework-owned artifacts and commit messages MUST be written in English.
-Vault prose may use the content language declared by that vault; identifiers,
-field names, paths, and filenames remain English.
-
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
 
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
@@ -14,3 +10,17 @@ Rules:
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+
+## Agent skills
+
+### Specification compliance
+All skills in this repository MUST strictly follow the [Agent Skills specification](https://agentskills.io/specification) and the official [authoring best practices](https://agentskills.io/skill-creation/best-practices), including the guides for [descriptions](https://agentskills.io/skill-creation/optimizing-descriptions), [scripts](https://agentskills.io/skill-creation/using-scripts), and [evaluations](https://agentskills.io/skill-creation/evaluating-skills):
+- Skill directory name must match `name` in frontmatter.
+- YAML frontmatter must declare `name`, `description` with explicit positive triggers and negative triggers (when NOT to use), `license: Apache-2.0`, and `compatibility` where runtime dependencies exist.
+- Apply progressive disclosure: keep root `SKILL.md` under ~500 lines / concise instructions, delegating deep reference material to `references/`, deterministic helpers to `scripts/`, and templates to `assets/`.
+- Provide deterministic executable helper scripts for fragile or stateful operations.
+- Maintain unified discovery metadata (`agents/openai.yaml`).
+
+### Language policy
+All generated tooling artifacts, code, tests, identifiers, documentation, and commit messages MUST stay in English. Vault content language remains configurable via setup.
+
