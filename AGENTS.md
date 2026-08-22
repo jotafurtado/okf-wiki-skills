@@ -24,3 +24,15 @@ All skills in this repository MUST strictly follow the [Agent Skills specificati
 ### Language policy
 All generated tooling artifacts, code, tests, identifiers, documentation, and commit messages MUST stay in English. Vault content language remains configurable via setup.
 
+
+### Issue tracker
+
+Issues and specs live as markdown files under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Use the default canonical labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context repository with a root `CONTEXT.md` and architecture decisions under `docs/adr/`; existing historical decisions remain under `docs/decisions/`. See `docs/agents/domain.md`.
