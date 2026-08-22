@@ -13,6 +13,11 @@
 # Graphify outputs are generated locally and rebuilt from source.
 graphify-out/
 
+# Local Graphify skill install and merge driver. Published skills live in skills/.
+.agents/
+.claude/
+.gitattributes
+
 # Python tooling and test artifacts
 __pycache__/
 *.py[cod]

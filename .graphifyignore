@@ -2,6 +2,10 @@
 .git/
 graphify-out/
 
+# Local agent skill installs — not product source
+.agents/
+.claude/
+
 # Dependencies and generated build output
 node_modules/
 vendor/
